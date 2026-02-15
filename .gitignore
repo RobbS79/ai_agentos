@@ -1,0 +1,23 @@
+# Ignore private/local configurations
+*.local
+*.private
+.env
+
+# Ignore actual SSH keys (only keep config templates)
+ssh/id_*
+ssh/known_hosts
+ssh/config
+
+# Ignore sensitive MCP settings (only keep template)
+claude-code/mcp_settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

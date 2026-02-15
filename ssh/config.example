@@ -1,0 +1,30 @@
+# SSH Config Template
+# Copy to ~/.ssh/config and customize
+
+# Example: Google Cloud VM via IAP Tunnel
+Host gcp-vm-example
+    HostName your-vm-instance-name
+    User your-username
+    IdentityFile ~/.ssh/id_rsa_gcp
+    ProxyCommand gcloud compute start-iap-tunnel %h %p --listen-on-stdin --project=your-project-id --zone=your-zone --quiet --verbosity=warning
+    ServerAliveInterval 20
+    ServerAliveCountMax 10
+    TCPKeepAlive yes
+    ConnectTimeout 60
+    ConnectionAttempts 5
+    IPQoS throughput
+    Compression yes
+
+# Example: Standard VPS
+Host my-vps
+    HostName your-server-ip
+    User your-username
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+# Default settings for all hosts
+Host *
+    AddKeysToAgent yes
+    UseKeychain yes
+    IdentitiesOnly yes
